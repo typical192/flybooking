@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <h1>Регистрация</h1>
+  <div class="card form-card">
+    <form method="POST">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <div class="form-actions">
+        <button class="btn" type="submit">Создать аккаунт</button>
+      </div>
+    </form>
+  </div>
+{% endblock %}

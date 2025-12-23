@@ -1,0 +1,57 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Бронирование — FlightBook{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" type="text/css" href="{% static 'css/style.css' %}?v=2">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="logo">
+        <a href="{% url 'flight_search' %}">Flight<span class="accent">Book</span></a>
+      </div>
+      <nav class="main-nav">
+        <ul class="nav-links">
+          <li><a href="{% url 'flight_search' %}">Поиск рейсов</a></li>
+          {% if user.is_authenticated %}
+            <li><a href="{% url 'my_bookings' %}">Мои брони</a></li>
+            {% if user.is_staff %}
+              <li><a href="{% url 'add_flight' %}">Добавить рейс</a></li>
+            {% endif %}
+            <li><a href="{% url 'logout' %}">Выйти</a></li>
+          {% else %}
+            <li><a href="{% url 'login' %}">Войти</a></li>
+            <li><a href="{% url 'signup' %}">Регистрация</a></li>
+          {% endif %}
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    {% if messages %}
+      <div class="card" style="margin-bottom:14px;">
+        {% for message in messages %}
+          <div class="small" style="padding:6px 0;color:var(--muted);">{{ message }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    {% block content %}
+    {% endblock %}
+  </main>
+
+  <footer>
+    <div class="container">
+      
+    </div>
+  </footer>
+</body>
+</html>

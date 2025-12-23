@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <h1>Бронирование рейса</h1>
+  <div class="card form-card">
+    <form method="POST">
+      {% csrf_token %}
+      <div class="field">
+        <label for="seat_number">Номер места</label>
+        {% if flight.seat_count > 0 %}
+          <input type="number" id="seat_number" name="seat_number" min="1">
+          <p class="small muted">Осталось мест: <strong>{{ flight.seat_count }}</strong></p>
+        {% else %}
+          <p class="small muted">Мест на данном рейсе больше нет.</p>
+        {% endif %}
+      </div>
+      <div class="form-actions">
+        {% if flight.seat_count > 0 %}
+          <button class="btn" type="submit">Подтвердить бронь</button>
+        {% else %}
+          <button class="btn secondary" disabled>Недоступно</button>
+        {% endif %}
+        <a class="btn secondary" href="{% url 'flight_search' %}">Назад</a>
+      </div>
+    </form>
+  </div>
+{% endblock %}

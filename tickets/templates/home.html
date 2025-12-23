@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <section class="card">
+    <div style="display:flex;flex-direction:column;gap:12px;align-items:flex-start">
+      <h1>Добро пожаловать в FlightBook</h1>
+      <p class="muted">Ищите и бронируйте рейсы быстро и удобно.</p>
+      <a class="btn" href="{% url 'flight_search' %}">Поиск рейсов</a>
+    </div>
+  </section>
+{% endblock %}

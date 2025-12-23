@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <h1>Бронирования рейса</h1>
+  <h2>Номер рейса: {{ flight.flight_number }}</h2>
+  <div class="booking-list">
+    {% for booking in bookings %}
+      <div class="booking-item">
+        <div><strong>Пользователь:</strong> {{ booking.user.username }}</div>
+        <div class="small">Номер места: {{ booking.seat_number }}</div>
+      </div>
+    {% endfor %}
+  </div>
+{% endblock %}

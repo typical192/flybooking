@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <h1>Мои брони</h1>
+
+  <!-- Cancel booking selector -->
+  {% if bookings %}
+    <div class="card form-card">
+      <form method="POST" action="{% url 'cancel_booking' %}" onsubmit="return confirm('Вы уверены, что хотите отменить выбранную бронь?');">
+        {% csrf_token %}
+        <label for="cancel_booking_select">Выберите бронь для отмены</label>
+        <select id="cancel_booking_select" name="booking_id">
+          {% for booking in bookings %}
+            <option value="{{ booking.id }}">{{ booking.flight.departure_city }} → {{ booking.flight.destination_city }} — Место {{ booking.seat_number }} ({{ booking.flight.departure_time }})</option>
+          {% endfor %}
+        </select>
+        <div class="form-actions">
+          <button class="btn secondary" type="submit">Отменить выбранную бронь</button>
+        </div>
+      </form>
+    </div>
+
+
+    <div class="booking-list" style="margin-top:8px;">
+      {% for booking in bookings %}
+        <div class="booking-item card" style="display:flex;justify-content:space-between;align-items:center;">
+          <div>
+            <div><strong>{{ booking.flight.departure_city }} → {{ booking.flight.destination_city }}</strong></div>
+            <div class="small muted">Flight: {{ booking.flight.flight_number }} • Seat: {{ booking.seat_number }}</div>
+            <div class="small">Departs: {{ booking.flight.departure_time }} • Arrives: {{ booking.flight.arrival_time }}</div>
+          </div>
+          <div style="margin-left:12px;">
+            <form method="POST" action="{% url 'cancel_booking' %}" onsubmit="return confirm('Отменить эту бронь?');">
+              {% csrf_token %}
+              <input type="hidden" name="booking_id" value="{{ booking.id }}">
+              <button class="btn secondary" type="submit">Отменить</button>
+            </form>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="muted">У вас пока нет броней.</p>
+  {% endif %}
+
+{% endblock %}

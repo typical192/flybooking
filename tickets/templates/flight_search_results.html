@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <h2>Доступные рейсы</h2>
+
+  {% if flights %}
+    <div class="flights-grid">
+      {% for flight in flights %}
+        <div class="card flight-card">
+          <div class="flight-info">
+            <h3>{{ flight.departure_city }} &rarr; {{ flight.destination_city }}</h3>
+            <p><strong>Рейс:</strong> {{ flight.flight_number }}</p>
+            <p><strong>Вылет:</strong> {{ flight.departure_time }}</p>
+            <p><strong>Прилет:</strong> {{ flight.arrival_time }}</p>
+            <p><strong>Осталось мест:</strong> {{ flight.seat_count }}</p>
+          </div>
+          <div class="card-actions">
+            {% if flight.seat_count > 0 %}
+              <a class="btn" href="{% url 'book_flight' flight.id %}">Забронировать</a>
+            {% else %}
+              <button class="btn secondary" disabled>Мест нет</button>
+            {% endif %}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="muted">Рейсов не найдено на выбранную дату.</p>
+  {% endif %}
+{% endblock %}
